@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>دار الأصالة — پنل فروشگاه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#F4EFE8;--card:#fff;--ink:#1F1A17;--mute:#6E625A;--line:#E4DBCF;--acc:#6B3E26;--ok:#2F7A4A;--bad:#A3342A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;font-size:15px}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#F4EFE8;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:17px}
+header small{color:#BFB3A6}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:4}
+nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;white-space:nowrap;min-height:40px}
+nav button.on{background:var(--ink);color:#F4EFE8;border-color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.btn{border:none;background:var(--ink);color:#F4EFE8;border-radius:12px;padding:10px 16px;min-height:42px;font-weight:600}
+.btn.acc{background:var(--acc)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad)}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pcard{display:flex;flex-direction:column;gap:8px}
+.pcard img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#EFE6DA}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;background:#EFE6DA;color:var(--acc)}
+.tag.off{background:#F3E3DF;color:var(--bad)}
+.tag.ok{background:#E3EDE4;color:#234A2E}
+.mute{color:var(--mute);font-size:13px}
+h2{margin:6px 0 14px;font-size:20px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=number],input[type=email],input[type=password],input[type=search],select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-height:42px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.f2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.f3{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.f2,.f3{grid-template-columns:1fr}}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.chk input{width:20px;height:20px}
+dialog{border:none;border-radius:18px;padding:0;width:min(720px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(31,26,23,.5)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:92vh}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs div{position:relative}
+.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;border:none;background:var(--bad);color:#fff;font-size:14px;line-height:1}
+.sw{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.sw .c{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;text-align:center;position:relative}
+.sw .c img,.sw .c .ph2{display:block;width:100%;height:60px;object-fit:cover}
+.sw .c span{display:block;padding:4px 2px}
+.sw .c.off{opacity:.4}
+.sw .c button{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(31,26,23,.7);color:#fff;font-size:12px}
+.prog{height:8px;background:#EFE6DA;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;font-size:14px;max-width:92vw}
+.toast.bad{background:var(--bad)}
+#login{max-width:380px;margin:12vh auto;display:flex;flex-direction:column;gap:12px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="card hidden">
+  <div style="text-align:center"><b style="font-size:20px">دار الأصالة</b><div class="mute">پنل مدیریت فروشگاه</div></div>
+  <label>ایمیل<input id="lEmail" type="email" autocomplete="username"></label>
+  <label>رمز<input id="lPass" type="password" autocomplete="current-password"></label>
+  <button class="btn" id="lBtn">ورود</button>
+  <div id="lMsg" class="mute"></div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header>
+    <div><b>پنل فروشگاه</b> <small>دار الأصالة</small></div>
+    <div class="row"><small id="who"></small><button class="btn sm ghost" id="logout">خروج</button></div>
+  </header>
+  <nav>
+    <button data-tab="orders" class="on">سفارش‌ها</button>
+    <button data-tab="products">محصولات</button>
+    <button data-tab="fabrics">کاتالوگ پارچه</button>
+    <button data-tab="cats">دسته‌ها و چوب</button>
+    <button data-tab="settings">تنظیمات</button>
+  </nav>
+  <main>
+    <section id="t-orders"></section>
+    <section id="t-products" class="hidden"></section>
+    <section id="t-fabrics" class="hidden"></section>
+    <section id="t-cats" class="hidden"></section>
+    <section id="t-settings" class="hidden"></section>
+  </main>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+// ============================================================
+// Config — same Supabase project as the factory app / dar-measure
+// ============================================================
+const SUPABASE_URL = 'https://iwzoawrosnvddlytxmil.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_P7wchWGrULkotCQ0K1R3uA_XVz3Od9m';
+const BUCKET = 'store';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ---------- small helpers ----------
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => (n == null || n === '' ? '—' : Number(n).toLocaleString('en-US') + ' ر.ق');
+const pad2 = (n) => String(n).padStart(2, '0');
+const imgUrl = (p) => !p ? '' : /^https?:/.test(p) ? p : sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 6000 : 2600);
+}
+function fail(e) { console.error(e); toast('خطا: ' + (e?.message || e), true); }
+const dlg = $('#dlg');
+function openDlg(html) { $('#dlgBody').innerHTML = html; dlg.showModal(); }
+function closeDlg() { dlg.close(); }
+
+// resize an image file in the browser before upload (keeps uploads small)
+function resizeImage(file, max = 1600, quality = 0.85) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+      // main colour = average of the middle area
+      const w = Math.max(1, Math.round(c.width * 0.5)), h = Math.max(1, Math.round(c.height * 0.5));
+      const d = ctx.getImageData(Math.round(c.width * 0.25), Math.round(c.height * 0.25), w, h).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 16) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      const hex = '#' + [r, g, b].map((v) => Math.round(v / n).toString(16).padStart(2, '0')).join('').toUpperCase();
+      c.toBlob((blob) => { URL.revokeObjectURL(url); blob ? res({ blob, hex }) : rej(new Error('resize failed')); }, 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تصویر خوانده نشد: ' + file.name)); };
+    img.src = url;
+  });
+}
+async function uploadTo(path, blob) {
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '3600' });
+  if (error) throw error;
+  return path;
+}
+function colorFamily(hex) {
+  const n = parseInt(hex.slice(1), 16); let r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
+  const s = dd === 0 ? 0 : dd / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (dd) { h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h *= 60; if (h < 0) h += 360; }
+  if (s < 0.09) return l > 0.85 ? 'white' : l > 0.25 ? 'grey' : 'black';
+  if (l > 0.78 && s < 0.45) { if (h >= 15 && h < 55) return 'cream'; if (h < 15 || h >= 330) return 'pink'; }
+  if (h < 12 || h >= 345) return l < 0.6 ? 'red' : 'pink';
+  if (h < 22) return s > 0.5 ? 'orange' : l > 0.6 ? 'pink' : 'brown';
+  if (h < 40) return s > 0.55 && l > 0.45 ? 'orange' : l > 0.6 ? 'beige' : 'brown';
+  if (h < 50) return s > 0.55 ? 'yellow' : 'beige';
+  if (h < 70) return s > 0.4 ? 'yellow' : 'beige';
+  if (h < 175) return 'green';
+  if (h < 250) return 'blue';
+  return 'purple';
+}
+const FAMILY_FA = { white: 'سفید', cream: 'کرم', beige: 'بژ', grey: 'طوسی', black: 'مشکی', blue: 'آبی', green: 'سبز', yellow: 'زرد', orange: 'نارنجی', pink: 'صورتی', red: 'قرمز', purple: 'بنفش', brown: 'قهوه‌ای' };
+const CUSTOM_FA = { none: 'بدون تغییر', fabric: 'پارچه', wood: 'رنگ چوب', fabric_wood: 'پارچه + چوب', inherit: 'مثل دسته' };
+const STATUS_FA = { new: 'جدید', confirmed: 'تأیید شده', in_production: 'در تولید', ready: 'آماده', delivered: 'تحویل شد', cancelled: 'لغو' };
+const PAY_FA = { unpaid: 'پرداخت نشده', deposit_paid: 'بیعانه پرداخت شد', paid: 'کامل پرداخت شد', refunded: 'برگشت داده شد', failed: 'ناموفق' };
+
+// ============================================================
+// Auth
+// ============================================================
+let CATS = [], WOODS = [];
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showLogin();
+  const { data: isAdmin, error } = await sb.rpc('store_is_admin');
+  if (error || !isAdmin) { await sb.auth.signOut(); return showLogin('این حساب اجازهٔ ورود به پنل را ندارد.'); }
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#who').textContent = session.user.email;
+  await loadLookups();
+  showTab('orders');
+}
+function showLogin(msg) { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lMsg').textContent = msg || ''; }
+$('#lBtn').onclick = async () => {
+  $('#lMsg').textContent = '...';
+  const { error } = await sb.auth.signInWithPassword({ email: $('#lEmail').value.trim(), password: $('#lPass').value });
+  if (error) return ($('#lMsg').textContent = 'ورود ناموفق: ' + error.message);
+  boot();
+};
+$('#lPass').addEventListener('keydown', (e) => e.key === 'Enter' && $('#lBtn').click());
+$('#logout').onclick = async () => { await sb.auth.signOut(); showLogin(); };
+
+async function loadLookups() {
+  const [c, w] = await Promise.all([
+    sb.from('store_categories').select('*').order('sort'),
+    sb.from('store_wood_finishes').select('*').order('sort')
+  ]);
+  CATS = c.data || []; WOODS = w.data || [];
+}
+
+// ---------- tabs ----------
+const TABS = { orders: renderOrders, products: renderProducts, fabrics: renderFabrics, cats: renderCats, settings: renderSettings };
+document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+function showTab(name) {
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+  Object.keys(TABS).forEach((k) => $('#t-' + k).classList.toggle('hidden', k !== name));
+  TABS[name]().catch(fail);
+}
+
+// ============================================================
+// ORDERS
+// ============================================================
+let orderFilter = 'open';
+async function renderOrders() {
+  const el = $('#t-orders'); el.innerHTML = '<div class="empty">در حال بارگذاری…</div>';
+  let q = sb.from('store_orders').select('*, store_order_items(*)').order('created_at', { ascending: false }).limit(200);
+  if (orderFilter === 'open') q = q.not('status', 'in', '("delivered","cancelled")');
+  const { data, error } = await q; if (error) throw error;
+  el.innerHTML = `
+    <div class="row"><h2>سفارش‌ها</h2><span class="sp"></span>
+      <select id="oF"><option value="open">باز</option><option value="all">همه</option></select>
+      <button class="btn ghost sm" id="oR">بروزرسانی</button></div>
+    ${!data.length ? '<div class="card empty">هنوز سفارشی ثبت نشده.</div>' : data.map((o) => `
+      <div class="card" style="margin-bottom:10px">
+        <div class="row"><b>${esc(o.order_no)}</b><span class="tag">${STATUS_FA[o.status] || o.status}</span>
+          <span class="tag ${o.payment_status === 'unpaid' || o.payment_status === 'failed' ? 'off' : 'ok'}">${PAY_FA[o.payment_status] || o.payment_status}</span>
+          <span class="sp"></span><span class="mute">${new Date(o.created_at).toLocaleString('fa-IR')}</span></div>
+        <div class="row" style="margin-top:6px"><span>${esc(o.customer_name)}</span>
+          <a href="https://wa.me/${esc(String(o.phone).replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(o.phone)}</a>
+          <span class="mute">${esc(o.address ? Object.values(o.address).join('، ') : '')}</span></div>
+        <table style="margin-top:8px"><tr><th>قطعه</th><th>پارچه / چوب</th><th>کیفیت</th><th>تعداد</th><th>جمع</th></tr>
+          ${(o.store_order_items || []).map((i) => `<tr><td>${esc(i.title)}</td><td>${esc(i.fabric_code || '')}${i.wood_finish_id ? ' · ' + esc((WOODS.find((w) => w.id === i.wood_finish_id) || {}).name_ar || '') : ''}</td>
+            <td>${esc(i.quality_tier || '')}</td><td>${i.qty}</td><td>${money(i.line_total)}</td></tr>`).join('')}
+        </table>
+        <div class="row" style="margin-top:8px"><span>جمع: <b>${money(o.subtotal)}</b></span><span class="mute">بیعانه: ${money(o.deposit_amount)} · پرداخت شده: ${money(o.paid_amount)}</span>
+          <span class="sp"></span>
+          <select data-st="${o.id}">${Object.keys(STATUS_FA).map((k) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${STATUS_FA[k]}</option>`).join('')}</select></div>
+        ${o.notes ? `<div class="mute" style="margin-top:6px">یادداشت: ${esc(o.notes)}</div>` : ''}
+      </div>`).join('')}`;
+  $('#oF').value = orderFilter;
+  $('#oF').onchange = (e) => { orderFilter = e.target.value; renderOrders().catch(fail); };
+  $('#oR').onclick = () => renderOrders().catch(fail);
+  el.querySelectorAll('[data-st]').forEach((s) => (s.onchange = async () => {
+    const { error } = await sb.from('store_orders').update({ status: s.value }).eq('id', s.dataset.st);
+    error ? fail(error) : toast('وضعیت ذخیره شد');
+  }));
+}
+
+// ============================================================
+// PRODUCTS
+// ============================================================
+let prodCat = '', prodSearch = '';
+async function renderProducts() {
+  const el = $('#t-products');
+  const { data, error } = await sb.from('store_products').select('*').order('sort').order('created_at', { ascending: false });
+  if (error) throw error;
+  const list = data.filter((p) => (!prodCat || String(p.category_id) === prodCat) &&
+    (!prodSearch || (p.name_ar + ' ' + p.name_en + ' ' + (p.sku || '')).toLowerCase().includes(prodSearch.toLowerCase())));
+  el.innerHTML = `
+    <div class="row"><h2>محصولات (${data.length})</h2><span class="sp"></span><button class="btn acc" id="pAdd">+ محصول جدید</button></div>
+    <div class="row" style="margin-bottom:12px">
+      <select id="pCat" style="max-width:220px"><option value="">همهٔ دسته‌ها</option>${CATS.map((c) => `<option value="${c.id}">${esc(c.name_ar)}</option>`).join('')}</select>
+      <input id="pQ" type="search" placeholder="جستجو با اسم یا کد" style="max-width:280px" value="${esc(prodSearch)}"></div>
+    ${!list.length ? '<div class="card empty">محصولی نیست. با «محصول جدید» اضافه کن.</div>' : `<div class="grid">${list.map((p) => `
+      <div class="card pcard">
+        ${p.images?.[0] ? `<img src="${esc(imgUrl(p.images[0]))}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+        <div class="row"><b>${esc(p.name_ar)}</b><span class="sp"></span>${p.is_active ? '' : '<span class="tag off">مخفی</span>'}</div>
+        <div class="mute">${esc(p.name_en)} · ${esc((CATS.find((c) => c.id === p.category_id) || {}).name_ar || 'بدون دسته')}</div>
+        <div class="row"><b style="color:var(--acc)">${money(p.sale_price ?? p.price)}</b>${p.sale_price != null ? `<s class="mute">${money(p.price)}</s>` : ''}
+          <span class="sp"></span>${p.customizable ? '<span class="tag">سفارشی</span>' : ''}</div>
+        <button class="btn ghost sm" data-edit="${p.id}">ویرایش</button>
+      </div>`).join('')}</div>`}`;
+  $('#pAdd').onclick = () => productForm(null);
+  $('#pCat').value = prodCat;
+  $('#pCat').onchange = (e) => { prodCat = e.target.value; renderProducts().catch(fail); };
+  $('#pQ').oninput = (e) => { prodSearch = e.target.value; clearTimeout(window._pq); window._pq = setTimeout(() => renderProducts().catch(fail), 300); };
+  el.querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => productForm(data.find((p) => p.id === b.dataset.edit))));
+}
+
+function productForm(p) {
+  const isNew = !p; p = p || { is_active: true, images: [], customization: 'inherit', customizable: true };
+  let images = [...(p.images || [])];
+  const dims = p.dimensions || {};
+  openDlg(`
+    <div class="row"><h2 style="margin:0">${isNew ? 'محصول جدید' : 'ویرایش محصول'}</h2><span class="sp"></span><button class="btn ghost sm" id="fx">بستن</button></div>
+    <div class="f2"><label>اسم عربی<input id="fNa" type="text" value="${esc(p.name_ar)}"></label>
+      <label>اسم انگلیسی<input id="fNe" type="text" value="${esc(p.name_en)}" dir="ltr"></label></div>
+    <div class="f3"><label>دسته<select id="fCat"><option value="">—</option>${CATS.map((c) => `<option value="${c.id}" ${c.id === p.category_id ? 'selected' : ''}>${esc(c.name_ar)}</option>`).join('')}</select></label>
+      <label>کد محصول (SKU)<input id="fSku" type="text" value="${esc(p.sku)}" dir="ltr"></label>
+      <label>موجودی (خالی = سفارشی‌ساز)<input id="fStock" type="number" min="0" value="${p.stock_qty ?? ''}"></label></div>
+    <div class="f3"><label>قیمت (ر.ق)<input id="fPrice" type="number" min="0" step="0.01" value="${p.price ?? ''}"></label>
+      <label>قیمت تخفیف (اختیاری)<input id="fSale" type="number" min="0" step="0.01" value="${p.sale_price ?? ''}"></label>
+      <label>ترتیب نمایش<input id="fSort" type="number" value="${p.sort ?? 0}"></label></div>
+    <div class="f3"><label>عرض (سانت)<input id="fW" type="number" value="${dims.w ?? ''}"></label>
+      <label>عمق (سانت)<input id="fD" type="number" value="${dims.d ?? ''}"></label>
+      <label>ارتفاع (سانت)<input id="fH" type="number" value="${dims.h ?? ''}"></label></div>
+    <label>توضیح عربی<textarea id="fDa">${esc(p.desc_ar)}</textarea></label>
+    <label>توضیح انگلیسی<textarea id="fDe" dir="ltr">${esc(p.desc_en)}</textarea></label>
+    <div class="f2">
+      <label>مشتری چه چیزی را می‌تواند عوض کند؟<select id="fCust">${Object.keys(CUSTOM_FA).map((k) => `<option value="${k}" ${k === p.customization ? 'selected' : ''}>${CUSTOM_FA[k]}</option>`).join('')}</select></label>
+      <div style="display:flex;flex-direction:column;gap:8px;justify-content:flex-end">
+        <label class="chk"><input id="fCz" type="checkbox" ${p.customizable ? 'checked' : ''}> دکمهٔ «سفارش سفارشی» نشان داده شود</label>
+        <label class="chk"><input id="fTier" type="checkbox" ${p.has_quality_tiers ? 'checked' : ''}> سه سطح کیفیت (فقط صندلی و تخت)</label>
+        <label class="chk"><input id="fAct" type="checkbox" ${p.is_active ? 'checked' : ''}> در فروشگاه نمایش داده شود</label>
+      </div></div>
+    <div><div class="mute" style="margin-bottom:6px">عکس‌ها (اولی عکس اصلی است)</div>
+      <div class="thumbs" id="fThumbs"></div>
+      <input id="fImgs" type="file" accept="image/*" multiple style="margin-top:8px">
+      <div class="prog hidden" id="fProg" style="margin-top:6px"><i></i></div></div>
+    <div class="row"><button class="btn acc" id="fSave">ذخیره</button>${isNew ? '' : '<span class="sp"></span><button class="btn bad sm" id="fDel">حذف محصول</button>'}</div>`);
+  const drawThumbs = () => {
+    $('#fThumbs').innerHTML = images.map((im, i) => `<div><img src="${esc(imgUrl(im))}" alt=""><button data-rm="${i}" aria-label="حذف">×</button></div>`).join('') || '<span class="mute">عکسی نیست</span>';
+    $('#fThumbs').querySelectorAll('[data-rm]').forEach((b) => (b.onclick = () => { images.splice(+b.dataset.rm, 1); drawThumbs(); }));
+  };
+  drawThumbs();
+  $('#fx').onclick = closeDlg;
+  $('#fImgs').onchange = async (e) => {
+    const files = [...e.target.files]; if (!files.length) return;
+    const bar = $('#fProg'); bar.classList.remove('hidden');
+    const folder = 'products/' + ($('#fSku').value.trim().replace(/[^\w-]/g, '') || 'p') + '-' + Date.now().toString(36);
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const { blob } = await resizeImage(files[i], 1600);
+        images.push(await uploadTo(`${folder}/${i + 1}.jpg`, blob));
+        bar.firstElementChild.style.width = ((i + 1) / files.length * 100) + '%';
+      }
+      drawThumbs(); toast('عکس‌ها آپلود شدند');
+    } catch (err) { fail(err); }
+    setTimeout(() => bar.classList.add('hidden'), 600); e.target.value = '';
+  };
+  $('#fSave').onclick = async () => {
+    const num = (id) => { const v = $(id).value; return v === '' ? null : Number(v); };
+    const row = {
+      name_ar: $('#fNa').value.trim(), name_en: $('#fNe').value.trim(), category_id: num('#fCat'),
+      sku: $('#fSku').value.trim() || null, stock_qty: num('#fStock'), price: num('#fPrice'), sale_price: num('#fSale'),
+      sort: num('#fSort') || 0, desc_ar: $('#fDa').value.trim() || null, desc_en: $('#fDe').value.trim() || null,
+      dimensions: ($('#fW').value || $('#fD').value || $('#fH').value) ? { w: num('#fW'), d: num('#fD'), h: num('#fH') } : null,
+      customization: $('#fCust').value, customizable: $('#fCz').checked, has_quality_tiers: $('#fTier').checked,
+      is_active: $('#fAct').checked, images
+    };
+    if (!row.name_ar || !row.name_en || row.price == null) return toast('اسم عربی، اسم انگلیسی و قیمت لازم است', true);
+    const q = isNew ? sb.from('store_products').insert(row) : sb.from('store_products').update(row).eq('id', p.id);
+    const { error } = await q; if (error) return fail(error);
+    toast('ذخیره شد'); closeDlg(); renderProducts().catch(fail);
+  };
+  if (!isNew) $('#fDel').onclick = async () => {
+    if (!confirm('این محصول حذف شود؟')) return;
+    const { error } = await sb.from('store_products').delete().eq('id', p.id);
+    if (error) return fail(error); toast('حذف شد'); closeDlg(); renderProducts().catch(fail);
+  };
+}
+
+// ============================================================
+// FABRIC CATALOGS
+// ============================================================
+let openCatalog = null, fabSearch = '';
+async function renderFabrics() {
+  if (openCatalog) return renderCatalog(openCatalog);
+  const el = $('#t-fabrics');
+  const [{ data: cats, error }, { data: cols }] = await Promise.all([
+    sb.from('store_fabric_catalogs').select('*').order('sort').order('code'),
+    sb.from('store_fabric_colors').select('catalog_id')
+  ]);
+  if (error) throw error;
+  const count = {}; (cols || []).forEach((c) => (count[c.catalog_id] = (count[c.catalog_id] || 0) + 1));
+  const list = cats.filter((c) => !fabSearch || (c.code + ' ' + (c.supplier_series || '') + ' ' + (c.material_en || '') + ' ' + (c.material_ar || '')).toLowerCase().includes(fabSearch.toLowerCase()));
+  el.innerHTML = `
+    <div class="row"><h2>کاتالوگ‌های پارچه (${cats.length})</h2><span class="sp"></span><button class="btn acc" id="cAdd">+ کاتالوگ جدید</button></div>
+    <input id="cQ" type="search" placeholder="جستجو با شمارهٔ کاتالوگ، مثلاً DS90DA20" style="max-width:340px;margin-bottom:12px" value="${esc(fabSearch)}">
+    ${!list.length ? '<div class="card empty">کاتالوگی نیست.</div>' : `<div class="grid">${list.map((c) => `
+      <div class="card pcard">
+        ${c.cover_url ? `<img src="${esc(imgUrl(c.cover_url))}" alt="" loading="lazy" style="object-fit:contain;background:#fff">` : '<div class="ph"></div>'}
+        <div class="row"><b>${esc(c.code)}</b><span class="mute">${esc(c.material_ar || '')} ${c.material_en ? '· ' + esc(c.material_en) : ''}</span><span class="sp"></span>${c.is_active ? '' : '<span class="tag off">مخفی</span>'}</div>
+        <div class="mute">${count[c.id] || 0} رنگ ${c.supplier_series ? '· کد برچسب: ' + esc(c.supplier_series) : ''}</div>
+        <div class="row"><button class="btn sm" data-open="${c.id}">رنگ‌ها</button><button class="btn ghost sm" data-edit="${c.id}">ویرایش</button></div>
+      </div>`).join('')}</div>`}`;
+  $('#cAdd').onclick = () => catalogForm(null);
+  $('#cQ').oninput = (e) => { fabSearch = e.target.value; clearTimeout(window._cq); window._cq = setTimeout(() => renderFabrics().catch(fail), 300); };
+  el.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { openCatalog = cats.find((c) => c.id === +b.dataset.open); renderFabrics().catch(fail); }));
+  el.querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => catalogForm(cats.find((c) => c.id === +b.dataset.edit))));
+}
+
+function catalogForm(c) {
+  const isNew = !c; c = c || { is_active: true, specs: {}, price_per_m: 0 };
+  const sp = c.specs || {}; let cover = c.cover_url || '';
+  openDlg(`
+    <div class="row"><h2 style="margin:0">${isNew ? 'کاتالوگ جدید' : 'ویرایش کاتالوگ ' + esc(c.code)}</h2><span class="sp"></span><button class="btn ghost sm" id="kx">بستن</button></div>
+    <div class="f3"><label>شمارهٔ کاتالوگ (برای مشتری)<input id="kCode" type="text" dir="ltr" value="${esc(c.code)}" placeholder="DS90DA20"></label>
+      <label>کد روی برچسب رنگ‌ها<input id="kSer" type="text" dir="ltr" value="${esc(c.supplier_series)}" placeholder="M9020"></label>
+      <label>تأمین‌کننده<input id="kSup" type="text" value="${esc(c.supplier)}"></label></div>
+    <div class="f3"><label>جنس (عربی)<input id="kMa" type="text" value="${esc(c.material_ar)}" placeholder="سويد"></label>
+      <label>جنس (انگلیسی)<input id="kMe" type="text" dir="ltr" value="${esc(c.material_en)}" placeholder="Suede"></label>
+      <label>هزینهٔ اضافه هر متر (۰ = مشمول)<input id="kPpm" type="number" min="0" step="0.01" value="${c.price_per_m ?? 0}"></label></div>
+    <div class="f3"><label>ترکیب<input id="kComp" type="text" dir="ltr" value="${esc(sp.composition)}" placeholder="100% polyester"></label>
+      <label>عرض (سانت)<input id="kWid" type="text" dir="ltr" value="${esc(sp.width_cm)}" placeholder="142±2"></label>
+      <label>وزن (گرم بر متر مربع)<input id="kWt" type="text" dir="ltr" value="${esc(sp.weight_gsm)}" placeholder="500"></label></div>
+    <div class="f2"><label>مقاومت سایش (دور)<input id="kAbr" type="text" dir="ltr" value="${esc(sp.abrasion_cycles)}" placeholder="≥80000"></label>
+      <label>ترتیب نمایش<input id="kSort" type="number" value="${c.sort ?? 0}"></label></div>
+    <label class="chk"><input id="kAct" type="checkbox" ${c.is_active ? 'checked' : ''}> برای مشتری نمایش داده شود</label>
+    <div><div class="mute" style="margin-bottom:6px">عکس جلد (عکس کامل کاتالوگ با زمینهٔ سفید)</div>
+      <div class="thumbs" id="kCov"></div><input id="kCovF" type="file" accept="image/*" style="margin-top:8px"></div>
+    <div class="row"><button class="btn acc" id="kSave">ذخیره</button>${isNew ? '' : '<span class="sp"></span><button class="btn bad sm" id="kDel">حذف کاتالوگ و همهٔ رنگ‌ها</button>'}</div>`);
+  const drawCov = () => ($('#kCov').innerHTML = cover ? `<div><img src="${esc(imgUrl(cover))}" style="width:120px;height:150px;object-fit:contain;background:#fff"></div>` : '<span class="mute">جلدی نیست</span>');
+  drawCov();
+  $('#kx').onclick = closeDlg;
+  $('#kCovF').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const code = $('#kCode').value.trim().toUpperCase(); if (!code) return toast('اول شمارهٔ کاتالوگ را بنویس', true);
+    try { const { blob } = await resizeImage(f, 1600); cover = await uploadTo(`fabrics/${code}/cover.jpg`, blob); drawCov(); toast('جلد آپلود شد'); } catch (err) { fail(err); }
+  };
+  $('#kSave').onclick = async () => {
+    const row = {
+      code: $('#kCode').value.trim().toUpperCase(), supplier_series: $('#kSer').value.trim().toUpperCase() || null, supplier: $('#kSup').value.trim() || null,
+      material_ar: $('#kMa').value.trim() || null, material_en: $('#kMe').value.trim() || null, price_per_m: Number($('#kPpm').value || 0),
+      specs: { ...sp, composition: $('#kComp').value.trim() || undefined, width_cm: $('#kWid').value.trim() || undefined, weight_gsm: $('#kWt').value.trim() || undefined, abrasion_cycles: $('#kAbr').value.trim() || undefined },
+      sort: Number($('#kSort').value || 0), is_active: $('#kAct').checked, cover_url: cover || null
+    };
+    if (!row.code) return toast('شمارهٔ کاتالوگ لازم است', true);
+    const q = isNew ? sb.from('store_fabric_catalogs').insert(row).select().single() : sb.from('store_fabric_catalogs').update(row).eq('id', c.id).select().single();
+    const { data, error } = await q; if (error) return fail(error);
+    toast('ذخیره شد'); closeDlg();
+    if (isNew) openCatalog = data; else if (openCatalog?.id === data.id) openCatalog = data;
+    renderFabrics().catch(fail);
+  };
+  if (!isNew) $('#kDel').onclick = async () => {
+    if (!confirm(`کاتالوگ ${c.code} و همهٔ رنگ‌هایش حذف شود؟`)) return;
+    const { error } = await sb.from('store_fabric_catalogs').delete().eq('id', c.id);
+    if (error) return fail(error); toast('حذف شد'); closeDlg(); openCatalog = null; renderFabrics().catch(fail);
+  };
+}
+
+async function renderCatalog(cat) {
+  const el = $('#t-fabrics');
+  const { data: colors, error } = await sb.from('store_fabric_colors').select('*').eq('catalog_id', cat.id).order('color_no');
+  if (error) throw error;
+  const missing = colors.filter((c) => !c.image_url).length;
+  el.innerHTML = `
+    <div class="row"><button class="btn ghost sm" id="kBack">→ همهٔ کاتالوگ‌ها</button><span class="sp"></span><button class="btn ghost sm" id="kEdit">ویرایش کاتالوگ</button></div>
+    <div class="row" style="margin:10px 0"><h2 style="margin:0">${esc(cat.code)}</h2><span class="mute">${esc(cat.material_ar || '')} · ${colors.length} رنگ${cat.supplier_series ? ' · کد برچسب ' + esc(cat.supplier_series) : ''}</span></div>
+    <div class="card" style="margin-bottom:14px">
+      <b>آپلود گروهی رنگ‌ها</b>
+      <div class="mute" style="margin:6px 0 10px">همهٔ عکس‌های این کاتالوگ را یکجا انتخاب کن. اسم هر فایل باید شمارهٔ رنگ را داشته باشد،
+        مثلاً <span dir="ltr">${esc((cat.supplier_series || cat.code) + '-27.jpg')}</span> یا <span dir="ltr">27.jpg</span>.
+        رنگ اصلی و دستهٔ رنگ خودکار حساب می‌شود. اگر رنگی از قبل باشد، عکسش عوض می‌شود.</div>
+      <input id="kFiles" type="file" accept="image/*" multiple>
+      <div class="prog hidden" id="kProg" style="margin-top:8px"><i></i></div>
+      <div class="mute" id="kLog" style="margin-top:6px"></div>
+    </div>
+    ${missing ? `<div class="card" style="margin-bottom:12px;border-color:#E8C9A8">${missing} رنگ هنوز عکس ندارد — با آپلود گروهی اضافه کن.</div>` : ''}
+    ${!colors.length ? '<div class="card empty">هنوز رنگی نیست.</div>' : `<div class="sw">${colors.map((c) => `
+      <div class="c ${c.is_active ? '' : 'off'}" title="${esc(FAMILY_FA[c.family] || c.family || '')}">
+        ${c.image_url ? `<img src="${esc(imgUrl(c.image_url))}" alt="" loading="lazy">` : `<div class="ph2" style="background:${esc(c.hex || '#EFE6DA')}"></div>`}
+        <span dir="ltr">${esc(c.code)}</span>
+        <button data-tg="${c.id}" aria-label="نمایش/مخفی">${c.is_active ? '●' : '○'}</button>
+      </div>`).join('')}</div>`}`;
+  $('#kBack').onclick = () => { openCatalog = null; renderFabrics().catch(fail); };
+  $('#kEdit').onclick = () => catalogForm(cat);
+  el.querySelectorAll('[data-tg]').forEach((b) => (b.onclick = async () => {
+    const c = colors.find((x) => x.id === +b.dataset.tg);
+    const { error } = await sb.from('store_fabric_colors').update({ is_active: !c.is_active }).eq('id', c.id);
+    if (error) return fail(error); renderCatalog(cat).catch(fail);
+  }));
+  $('#kFiles').onchange = async (e) => {
+    const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!files.length) return;
+    const bar = $('#kProg'), log = $('#kLog'); bar.classList.remove('hidden');
+    const prefix = cat.supplier_series || cat.code; let ok = 0; const skipped = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i]; const m = f.name.replace(/\.[^.]+$/, '').match(/(\d+)(?!.*\d)/);
+      if (!m) { skipped.push(f.name); continue; }
+      const no = parseInt(m[1], 10); const code = `${prefix}-${pad2(no)}`;
+      try {
+        const { blob, hex } = await resizeImage(f, 900, 0.85);
+        const path = await uploadTo(`fabrics/${cat.code}/${code}.jpg`, blob);
+        const existing = colors.find((c) => c.color_no === no);
+        const row = { catalog_id: cat.id, color_no: no, code, image_url: path, hex: existing?.hex || hex, family: existing?.family || colorFamily(hex) };
+        const { error } = await sb.from('store_fabric_colors').upsert(row, { onConflict: 'catalog_id,color_no' });
+        if (error) throw error; ok++;
+      } catch (err) { skipped.push(f.name + ' (' + (err.message || err) + ')'); }
+      bar.firstElementChild.style.width = ((i + 1) / files.length * 100) + '%';
+      log.textContent = `${i + 1} از ${files.length}…`;
+    }
+    log.textContent = `${ok} رنگ ذخیره شد.` + (skipped.length ? ` رد شد: ${skipped.join('، ')}` : '');
+    toast(`${ok} رنگ ذخیره شد`, skipped.length > 0 && ok === 0);
+    setTimeout(() => renderCatalog(cat).catch(fail), 900);
+  };
+}
+
+// ============================================================
+// CATEGORIES + WOOD FINISHES
+// ============================================================
+async function renderCats() {
+  await loadLookups();
+  const el = $('#t-cats');
+  el.innerHTML = `
+    <h2>دسته‌ها</h2>
+    <div class="card" style="margin-bottom:18px;overflow-x:auto"><table>
+      <tr><th>ترتیب</th><th>اسم عربی</th><th>اسم انگلیسی</th><th>کد</th><th>قابل تغییر</th><th>نمایش</th><th></th></tr>
+      ${CATS.map((c) => `<tr data-cat="${c.id}">
+        <td><input type="number" value="${c.sort}" style="width:70px" data-k="sort"></td>
+        <td><input type="text" value="${esc(c.name_ar)}" data-k="name_ar"></td>
+        <td><input type="text" value="${esc(c.name_en)}" data-k="name_en" dir="ltr"></td>
+        <td dir="ltr" class="mute">${esc(c.slug)}</td>
+        <td><select data-k="customization">${['none', 'fabric', 'wood', 'fabric_wood'].map((k) => `<option value="${k}" ${k === c.customization ? 'selected' : ''}>${CUSTOM_FA[k]}</option>`).join('')}</select></td>
+        <td><input type="checkbox" data-k="is_active" ${c.is_active ? 'checked' : ''}></td>
+        <td><button class="btn sm" data-save>ذخیره</button></td></tr>`).join('')}
+    </table>
+    <div class="row" style="margin-top:10px"><input id="nSlug" type="text" placeholder="کد انگلیسی، مثلاً wardrobes" dir="ltr" style="max-width:200px">
+      <input id="nAr" type="text" placeholder="اسم عربی" style="max-width:180px"><input id="nEn" type="text" placeholder="English name" dir="ltr" style="max-width:180px">
+      <button class="btn acc sm" id="nAdd">+ دستهٔ جدید</button></div></div>
+    <h2>رنگ‌های چوب</h2>
+    <div class="card" style="overflow-x:auto"><table>
+      <tr><th>ترتیب</th><th>اسم عربی</th><th>اسم انگلیسی</th><th>رنگ</th><th>نمایش</th><th></th></tr>
+      ${WOODS.map((w) => `<tr data-wood="${w.id}">
+        <td><input type="number" value="${w.sort}" style="width:70px" data-k="sort"></td>
+        <td><input type="text" value="${esc(w.name_ar)}" data-k="name_ar"></td>
+        <td><input type="text" value="${esc(w.name_en)}" data-k="name_en" dir="ltr"></td>
+        <td><input type="color" value="${esc(w.hex || '#4A2E1F')}" data-k="hex"></td>
+        <td><input type="checkbox" data-k="is_active" ${w.is_active ? 'checked' : ''}></td>
+        <td><button class="btn sm" data-save>ذخیره</button></td></tr>`).join('')}
+    </table>
+    <div class="row" style="margin-top:10px"><input id="wAr" type="text" placeholder="اسم عربی" style="max-width:180px">
+      <input id="wEn" type="text" placeholder="English name" dir="ltr" style="max-width:180px"><input id="wHex" type="color" value="#8B5A3C">
+      <button class="btn acc sm" id="wAdd">+ رنگ چوب</button></div></div>`;
+  const rowData = (tr) => { const o = {}; tr.querySelectorAll('[data-k]').forEach((i) => (o[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.type === 'number' ? Number(i.value) : i.value)); return o; };
+  el.querySelectorAll('tr[data-cat] [data-save]').forEach((b) => (b.onclick = async () => {
+    const tr = b.closest('tr'); const { error } = await sb.from('store_categories').update(rowData(tr)).eq('id', tr.dataset.cat);
+    error ? fail(error) : toast('ذخیره شد');
+  }));
+  el.querySelectorAll('tr[data-wood] [data-save]').forEach((b) => (b.onclick = async () => {
+    const tr = b.closest('tr'); const { error } = await sb.from('store_wood_finishes').update(rowData(tr)).eq('id', tr.dataset.wood);
+    error ? fail(error) : toast('ذخیره شد');
+  }));
+  $('#nAdd').onclick = async () => {
+    const row = { slug: $('#nSlug').value.trim().toLowerCase(), name_ar: $('#nAr').value.trim(), name_en: $('#nEn').value.trim(), sort: (CATS.at(-1)?.sort || 0) + 10 };
+    if (!row.slug || !row.name_ar || !row.name_en) return toast('هر سه خانه لازم است', true);
+    const { error } = await sb.from('store_categories').insert(row); if (error) return fail(error); toast('اضافه شد'); renderCats().catch(fail);
+  };
+  $('#wAdd').onclick = async () => {
+    const row = { name_ar: $('#wAr').value.trim(), name_en: $('#wEn').value.trim(), hex: $('#wHex').value, sort: (WOODS.at(-1)?.sort || 0) + 10 };
+    if (!row.name_ar || !row.name_en) return toast('اسم عربی و انگلیسی لازم است', true);
+    const { error } = await sb.from('store_wood_finishes').insert(row); if (error) return fail(error); toast('اضافه شد'); renderCats().catch(fail);
+  };
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+async function renderSettings() {
+  const el = $('#t-settings');
+  const { data, error } = await sb.from('store_settings').select('*'); if (error) throw error;
+  const S = Object.fromEntries(data.map((r) => [r.key, r.value]));
+  const c = S.contact || {}, p = S.payment || {}, t = S.terms || {}, q = S.quality_tiers || {}, pr = S.protection || {};
+  el.innerHTML = `
+    <h2>تنظیمات</h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px"><b>تماس</b>
+      <div class="f2"><label>واتساپ اصلی<input id="sW1" type="text" dir="ltr" value="${esc(c.whatsapp)}"></label>
+        <label>واتساپ دوم<input id="sW2" type="text" dir="ltr" value="${esc(c.whatsapp_2)}"></label></div>
+      <div class="f2"><label>ایمیل<input id="sEm" type="email" dir="ltr" value="${esc(c.email)}"></label>
+        <label>اینستاگرام<input id="sIg" type="text" dir="ltr" value="${esc(c.instagram)}"></label></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px"><b>پرداخت و شرایط</b>
+      <div class="f3"><label>درصد بیعانه<input id="sDep" type="number" min="0" max="100" value="${p.deposit_percent ?? 60}"></label>
+        <label>مدت ساخت (روز کاری)<input id="sDays" type="text" value="${esc(t.production_days)}"></label>
+        <label>گارانتی (سال)<input id="sWar" type="number" min="0" value="${t.warranty_years ?? 5}"></label></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px"><b>ضریب قیمت سطح کیفیت</b>
+      <div class="mute">نسبت به قیمت پایه، مثلاً ۰٫۷۵ یعنی ۲۵٪ ارزان‌تر.</div>
+      <div class="f3"><label>اقتصادي<input id="sQ1" type="number" step="0.01" value="${q.essential ?? 0.75}"></label>
+        <label>ممتاز<input id="sQ2" type="number" step="0.01" value="${q.premium ?? 1}"></label>
+        <label>فاخر<input id="sQ3" type="number" step="0.01" value="${q.luxury ?? 1.4}"></label></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"><b>حفاظت عکس‌ها</b>
+      <label class="chk"><input id="sP1" type="checkbox" ${pr.watermark !== false ? 'checked' : ''}> واترمارک دار الأصالة روی عکس‌ها</label>
+      <label class="chk"><input id="sP2" type="checkbox" ${pr.block_save !== false ? 'checked' : ''}> جلوگیری از ذخیره و کپی عکس‌ها</label></div>
+    <button class="btn acc" id="sSave">ذخیرهٔ تنظیمات</button>`;
+  $('#sSave').onclick = async () => {
+    const rows = [
+      { key: 'contact', value: { ...c, whatsapp: $('#sW1').value.trim(), whatsapp_2: $('#sW2').value.trim(), email: $('#sEm').value.trim(), instagram: $('#sIg').value.trim() } },
+      { key: 'payment', value: { ...p, deposit_percent: Number($('#sDep').value || 60) } },
+      { key: 'terms', value: { ...t, production_days: $('#sDays').value.trim(), warranty_years: Number($('#sWar').value || 0) } },
+      { key: 'quality_tiers', value: { essential: Number($('#sQ1').value), premium: Number($('#sQ2').value), luxury: Number($('#sQ3').value) } },
+      { key: 'protection', value: { ...pr, watermark: $('#sP1').checked, block_save: $('#sP2').checked } }
+    ].map((r) => ({ ...r, updated_at: new Date().toISOString() }));
+    const { error } = await sb.from('store_settings').upsert(rows); error ? fail(error) : toast('تنظیمات ذخیره شد');
+  };
+}
+
+boot().catch(fail);
+</script>
+</body>
+</html>
